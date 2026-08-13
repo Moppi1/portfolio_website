@@ -1,0 +1,288 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  src: url("../assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format('Truetype');
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0 ;
+    font-family: "Inter",sans-serif;
+    font-size: 105%;
+    text-decoration: none;
+    color: #e1e1e1;
+}
+ @media (max-width: 600px) { /*smaller text for phone displays*/
+    * {
+        font-size: 100%;
+    }
+}
+
+#topbar {
+    display: flex;
+    gap: 10px;
+    overflow: hidden;
+
+    position: absolute;
+    top: 1%;
+    left: 10px;
+}
+
+#backdrop {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+    overflow-y: auto;
+
+    height: 100vh;
+    width: 100vw;
+    background-color: #1a1a1a;
+
+    background-image: radial-gradient(#242424 2px, transparent 2px);
+    background-size: 24px 24px;
+}
+
+#linktree-container{
+    width: 70%;
+    max-width: 500px;
+    max-height: 800px;
+    min-height: 350px;
+
+    padding-bottom: 20px;
+
+    background-color: transparent;
+    border: 1px solid #FFFFFF26;
+    border-radius: 10px;
+
+    transition:ease 0.4s border-color;
+
+}
+#linktree-container:hover {
+    border-color: #ffffff96 ;
+}
+
+header {
+    width: 100%;
+    height: 50px;
+
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+    align-items: center;
+    padding-left: 20px ;
+
+    border-radius: 10px 10px 0px 0px;
+
+    background-color: #2b652b;
+}
+
+nav {
+    width: 100%;
+    height: calc(100% - 30px); /* eigentlich -40px vom header, aber -20px vom padding unten */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px ;
+
+    border-radius: 0px 0px 10px 10px;
+
+    background-color: #303030;
+}
+
+.output {
+    width: 90%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+
+    margin: 10px;
+}
+
+
+/* linkbar */
+.link-bar {
+    width: 90%;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    position: relative;
+    
+
+    /* background: linear-gradient(to right, #3d6e9c 60%, #545454 60%); */
+    background-color: #545454;
+    border-radius: 10px;
+
+    transition: ease-out 0.2s box-shadow , scale 0.2s ease;
+}
+.link-bar:hover{
+    background-color: #656565;
+    box-shadow: 1px 3px 3px #000000ac;
+    transform: scale(1.02);
+}
+.link-bar:hover .slider-bg {
+    background-color: #5181c8;
+}
+.link-bar .link{
+    z-index: 2;
+}
+.link-bar:hover .link{
+    color: #ffffff;
+}
+
+/* slider */
+.slider-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 60%;
+    background-color: #4772b3; 
+
+    border-radius: 10px 0px 0px 10px;
+    overflow: hidden;
+
+}
+.slider-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 60px; /* Feste Breite für den Strahl, damit er unabhängig von der Slider-Breite gut aussieht */
+    height: 100%;
+    
+    background: linear-gradient(
+      115deg, 
+      transparent 30%, 
+      #ffffff4a, 
+      transparent 70%
+    );
+    
+    /* Animation bleibt gleich */
+    animation: Shine 8s infinite linear;
+}
+@keyframes Shine {
+    0% {
+      left: -80px;
+    }
+    70% {
+      left: 150%; 
+    }
+    100% {
+      left: 150%; 
+    }
+}
+.slider-value {
+    margin-left: auto;
+    z-index: 2;
+    
+    padding-right: 5px;
+    color: #b0b0b0;
+}
+.slider-value:hover {
+    margin-left: auto;
+    z-index: 2;
+    
+    padding-right: 5px;
+    color: #b0b0b0;
+}
+
+
+/* icons */
+header .icon{
+    height: 15px;
+    right: 0px;
+
+}
+.link-bar .icon {
+    height: 22px;
+    width: 22px;
+    background-color: #171717;
+    position: relative; 
+    right: calc(10px + (( 100% / 0.9 ) * 0.05 )  + 10px ); /* linkbar-padding + ((absolute breite linkbar) * relatives padding links) + hälfte iconhöhe)*/
+    
+    pointer-events: none;
+
+    border-radius: 100%;
+    border: 1px solid #1d211d;
+
+    box-shadow: 1px 3px 3px transparent;
+    filter: brightness(1);
+
+    transition: transform 0.2s ease , box-shadow 0.2s ease , filter 0.2s ease , right 0.2s ease;
+}
+.link-bar:hover .icon {
+    transform: scale(1.8);
+    right: 16px;
+    filter: brightness(1.3);
+    box-shadow: 1px 3px 3px #000000ac;
+}
+.output .icon{
+    width: 20px;
+    height: 20px;
+    aspect-ratio: 1 / 1;
+    position: absolute;
+    right: calc(-10px - (( 100% / 0.9 ) * 0.05 )  - 10px );
+
+    background-color: #63c763;
+    border-radius: 100%;
+    border: 2px solid #1d211d;
+
+}
+
+
+/* other_input */
+.input{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: calc(5%);
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    position: relative;
+}
+.input-icon{
+    width: 20px;
+    height: 20px;
+    background-color: #6363c7;
+    
+    position: absolute;
+    left: -10px;
+
+    border-radius: 100%;
+    border: 2px solid #1d211d;
+
+}
+
+/* dropdonw */
+.dropdown-container{
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+    gap: 10px;
+
+    flex-shrink: 1;
+    overflow: hidden;
+}
+.dropdown-bar {
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+.dropdown.text{
+    padding-left: 16px;
+}
+.dropdown.icon{
+    width: 18px;
+    height: 18px;
+}
