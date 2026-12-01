@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact</title>
+    <link rel="stylesheet" href="css/contact.css" />
+
+    <!--  google fonts https://fonts.google.com/selection  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <!-- robot -->
+    <meta name="robots" content="noimageindex, noai, noimageai">
+    <!-- Cloudflare Turnstile -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+
+<body>
+    <header>
+        <a href="linktree.html" target="_blank">
+            <img src="/assets/icons/logos/smoke_sphere.avif" alt="some_logo_icon" class="header_logo">
+        </a>
+
+        <nav class="navigationbar_button_frame">
+            <a href="frontpage.html" class="header_button" >01 HOME</a>
+            <a href="projects.html" class="header_button">02 PROJECTS</a>
+            <a href="about_me.html" class="header_button">03 ABOUT&nbsp;ME</a>
+            <a href="contact.html" class="header_button" id="selected">04 CONTACT</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="main_wrapper">
+            <h1>Contacts</h1>
+            <div class="contact_me_box">
+
+                <div class="left_side">
+
+                    <H2>Get in touch with me!</H2>
+                    <p class="contact_reasons">You got questions, offers, want to collaborate or just chat? contact me on my socials...</p>
+
+                    <div class="socials">
+
+                        <a href="https://www.artstation.com/mopple"><img class="logo_button" src="assets\icons\logos\ArtStation-logomark-dark.svg" alt="ArtStation-logomark-dark"></a>
+                        <a href="https://www.linkedin.com/in/j-braun-134050382/"><img class="logo_button" src="assets\icons\logos\LinkedIn_icon.svg" alt="LinkedIn_icon"></a> 
+
+                    </div>
+
+                </div>
+
+                <div class="or_box"> 
+
+                    <div class="vertical_seperator top"></div>
+                    <h3>or</h3> 
+                    <div class="vertical_seperator bottom"></div>
+                
+            </div>
+
+                <form action="https://formspree.io/f/mljbkyww" method="POST" class="right_side">
+
+                    <h2>... reach out to me directly</h2>
+
+                    <label class="email_input">
+                        <input type="email" name="email" placeholder="Your email" required class="input_box">
+                    </label>
+
+                    <label class="text_input">
+                        <textarea name="message" placeholder="Your message..." required class="input_box"></textarea>
+                        <p class="note">This contact form uses Formspree and Cloudflare as a third-party providers to prevent spam and forward your message.<br>if this fails please test another browser or device or contact me on Artstation</p>
+                    </label>
+
+                    <input type="hidden" name="_subject" value="contact_me_portfolio_website">
+
+                    <!-- Cloudflare Turnstile Widget -->
+                    <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+
+                    <button type="submit" class="submit_button">Put your message on its voyage</button>
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+    
+    <footer>
+
+
+    </footer>
+</body>
