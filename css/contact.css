@@ -1,0 +1,360 @@
+/* Base */
+*{
+    box-sizing: border-box;
+    font-family: "Lato", sans-serif;
+    margin: 0;
+    scrollbar-width: none;
+    /* outline: 1px solid red; */
+    
+}
+html,body{
+    background-color: black;
+    height: 100dvh;
+    width : 100dvw;
+}
+/* --------------------------------- */
+
+
+
+/* all header related stuff */
+header {
+    width: calc(100% - 6px);/* -4 px bc of the margin left*/ 
+    margin-left: 4px;
+    margin-right: 2px;
+    margin-top: 0px;
+    height: 50px;           /* absolute height of the navigation abr*/ 
+
+    position: fixed;        /* the position in the browser frame is fixed, it follows when scrolling  */
+
+    display: flex;
+    justify-content: space-between; /* spread content from left to right (just 2 elements so one is at the start and one at the end) */
+    align-items: center;
+
+
+    background: linear-gradient(rgba(0, 0, 0, 0) ,#152421b4);
+    border-radius: 25px 0px 10px 25px;
+    border-bottom: 2px solid #ffffff34;
+    border-left: 2px solid #ffffff34;
+
+    z-index: 100;
+}
+
+.navigationbar_button_frame {
+    width: 70%;             /* max area the buttons can use */
+    height: 100%;
+    
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end; /* buttons will stay right or  */
+    
+    /* gap: 8px;               gap between buttons */
+}
+
+.header_logo{
+    display: flex;          /* isnt treated like a "text" anymore*/
+    align-items: center;    /* so it can be centered */
+    height: 40px;
+    width: auto;
+    margin: 5px;            /* additional space outside */
+
+    border-radius: 50%;
+    border: 2px solid #c4c4c42f;
+}
+
+.header_button{
+    text-decoration: none;
+    font-size: 11px;
+    
+    margin: 5px;            /* keeps a distance of 5px to each side of the button*/
+    flex: 1;                /* evenly spaces when they would be larger then the avaliable space  */
+    max-width: 250px;
+
+    display: flex;
+    align-items: center;        /* Centers text vertically */
+    justify-content: center;    /* Centers text horizontally (replaces text-align) */
+
+    text-align: center;
+    color: #c4c4c4;
+    
+    border-radius: 15px;
+
+    transition: background-color 0.1s ease, scale 0.1s ease;
+}
+.header_button#selected {
+    background: white;
+    color: black;
+    mix-blend-mode: destination-out;
+}
+.header_button:hover {
+    background: #ffffff6e;
+    scale: 1.05;
+}
+
+/* -------- contact me area -------- */
+
+main {
+    min-height: 100vh;
+    height: fit-content;
+    width: 100vw;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    
+    background-color: #1f2928;
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(31, 41, 40, 1)    0px,
+            rgba(31, 41, 40, 0.96) 18px,
+            rgba(31, 41, 40, 0.86) 36px,
+            rgba(31, 41, 40, 0.68) 54px,
+            rgba(31, 41, 40, 0.42) 72px,
+            rgba(31, 41, 40, 0.16) 88px,
+            rgba(31, 41, 40, 0)    100px
+        ),
+        radial-gradient(#ffffff1c 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 65%);
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-size: 100% 100px, 10px 10px, 100% 100%;
+    background-position: top center, 0 0, center center;
+
+}
+h1 {
+    color: white;
+    filter: drop-shadow(0px 2px rgb(179, 179, 179));
+}
+h2 {
+    color: white;
+}
+
+
+.main_wrapper {
+    width: 100%;
+    min-height: calc(100vh - 140px);
+
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+.contact_me_box {
+    width: 70%;
+    height: fit-content;
+
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+}
+
+
+
+/* --------- left side --------- */
+.left_side {
+    width: 90%;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+p.contact_reasons {
+    width: 100%;
+    color: white;
+    font-size: 17px;
+}
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.logo_button {
+    height: 50px;
+    object-fit: cover;
+    aspect-ratio: 1;
+    border-radius: 10px;
+}
+.logo_button:hover {
+    scale: 1.1;
+    filter: brightness(1.1);
+    box-shadow: 2px 3px 2px rgba(10, 10, 10, 0.575) ;
+}
+/* --------- center or --------- */
+.or_box {
+    width: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    color: white;
+    text-align: center;
+}
+.vertical_seperator {
+    height: 50%;
+    max-height: 100px;
+    width: 0;
+    border: #c4c4c4 solid 1px;
+}
+.vertical_seperator.top{
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
+}
+.vertical_seperator.bottom{
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+      mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+/* --------- right side --------- */
+.right_side {
+    width: 90%;
+    height: 100%;
+    
+    display: flex;
+    flex-direction: column;
+    /* align-items: stretch; */
+    justify-content: center;
+    gap: 20px;
+}
+
+.submit_button {
+    width: fit-content;
+    padding: 10px;
+    
+    border: gray 1px solid;
+    border-radius: 10px;
+    background-color: yellow;
+
+    box-shadow: 0px 3px rgb(122, 122, 2);
+}
+.submit_button:hover {
+    scale: 1.05;
+    filter: brightness(1.1);
+}
+
+/* extra settings for message input */
+label.text_input {
+    height: fit-content;
+    width: 100%;
+}
+textarea.input_box{
+    max-height: 60vh;
+    min-height: 200px;
+
+    resize: vertical;
+}
+p.note {
+    font-size: 10px;
+    color: #c4c4c4;
+}
+
+label.email_input {
+    width: 100%;
+}
+/* general input styling */
+.input_box {
+    width: 100%;
+
+    background-color: #1011119f;
+    color: rgb(199, 199, 199);
+    font-size: 15px;
+
+    border-radius: 10px;
+    padding: 10px;
+
+    border: none;
+    outline: 1px solid rgba(143, 143, 30, 0);
+
+    transition:
+        outline-color 0.2s ease-out,
+        color 0.1s ease-out;
+}
+
+.input_box:hover {
+    color: white;
+    outline-color: rgba(143, 143, 30, 0.281);
+}
+
+.input_box:focus {
+    color: white;
+    outline: 1px solid rgb(143, 143, 30);
+    transition: none;
+    box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.301);
+}
+
+/* --------- footer ----------- */
+footer {
+    background-color: black;
+    height: 300px;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        display: none;
+    }
+
+    main {
+        height: auto;
+        min-height: 100svh;
+        width: 100%;
+        padding-top: 70px;
+        padding-bottom: 48px;
+        display: block;
+    }
+
+    .main_wrapper {
+        min-height: calc(100svh - 118px);
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .contact_me_box {
+        width: 90%;
+        height: auto;
+        margin-block: auto;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .left_side {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .or_box {
+        width: 80%;
+        height: 20px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .vertical_seperator {
+        height: 0;
+        width: 50%;
+        max-height: none;
+        border: #c4c4c4 solid 1px;
+    }
+
+    .vertical_seperator.top {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 100%);
+    }
+
+    .vertical_seperator.bottom {
+        -webkit-mask-image: linear-gradient(to right, black 0%, transparent 100%);
+        mask-image: linear-gradient(to right, black 0%, transparent 100%);
+    }
+
+    .right_side {
+        width: 100%;
+        height: auto;
+        gap: 10px;
+        align-items: center;
+    }
+}
